@@ -1,0 +1,9 @@
+# Read by Netlify and Cloudflare Pages.
+/*
+  Permissions-Policy: camera=(self), microphone=(self)
+
+/vendor/*
+  Cache-Control: public, max-age=2592000
+
+/vendor/mediapipe/wasm/vision_wasm_internal.wasm
+  Content-Type: application/wasm

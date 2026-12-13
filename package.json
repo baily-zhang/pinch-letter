@@ -1,0 +1,18 @@
+{
+  "name": "pinch-letter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pinch a finger, say the words: a hand-tracking love letter that runs in the browser.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "start:phone": "node scripts/serve.mjs --https",
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "clone-voice": "node scripts/clone-voice.mjs"
+  }
+}

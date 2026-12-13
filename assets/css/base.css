@@ -1,0 +1,23 @@
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url('../../vendor/fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url('../../vendor/fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url('../../vendor/fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --font: Poppins, ui-rounded, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --script: 'Snell Roundhand', 'Segoe Script', 'Apple Chancery', cursive;
+  --ink: #2a1620;
+  --cream: #fdf6f1;
+  --lipstick: #d3163a;
+  --rose: #f37fb8;
+  --lavender: #c9c2f5;
+  --sky: #6cc6f5;
+  --leaf: #62d889;
+  --night: #1a0f16;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+[hidden] { display: none !important; }

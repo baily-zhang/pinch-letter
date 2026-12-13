@@ -1,0 +1,6 @@
+.env
+.env.*
+.cert
+.test-media
+node_modules
+.DS_Store

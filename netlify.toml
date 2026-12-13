@@ -1,0 +1,16 @@
+# No build step: the repository root is the site.
+[build]
+  publish = "."
+  command = ""
+
+# Keep these in step with _headers (which Netlify and Cloudflare Pages also read).
+# The wasm Content-Type lives only in _headers so it can never be sent twice.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), microphone=(self)"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

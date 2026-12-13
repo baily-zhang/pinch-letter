@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>指尖情书 · Pinch Letter</title>
+  <meta name="description" content="打开摄像头，捏一下手指，说出那句话。写一封指尖情书寄给 TA。Pinch a finger, say the words, send a fingertip love letter." data-i18n-content="description">
+  <meta name="theme-color" content="#fdf6f1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="指尖情书 · Pinch Letter" data-i18n-content="docTitle">
+  <meta property="og:description" content="打开摄像头，捏一下手指，说出那句话。写一封指尖情书寄给 TA。Pinch a finger, say the words, send a fingertip love letter." data-i18n-content="description">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script type="module" src="assets/js/landing.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 32 32">
+      <path d="M16 28C7 21.5 3 16.800 3 11.5 3 7.400 6.100 4.5 9.800 4.5c2.6 0 4.9 1.400 6.200 3.700 1.300-2.300 3.6-3.700 6.200-3.700 3.700 0 6.800 2.900 6.800 7C29 16.800 25 21.5 16 28Z"/>
+    </symbol>
+    <symbol id="i-flower" viewBox="0 0 32 32">
+      <g>
+        <circle cx="16" cy="7.5" r="6"/><circle cx="24.100" cy="13.400" r="6"/><circle cx="21" cy="22.900" r="6"/>
+        <circle cx="11" cy="22.900" r="6"/><circle cx="7.900" cy="13.400" r="6"/>
+      </g>
+      <circle cx="16" cy="16" r="4.5" fill="var(--cream)"/>
+    </symbol>
+    <symbol id="i-kiss" viewBox="0 0 64 40">
+      <path d="M2 19C10 14 18 3 25 3c3.500 0 5 3 7 3s3.500-3 7-3c7 0 15 11 23 16-9 1-19-2-30-2S11 20 2 19Z"/>
+      <path d="M5 22c9 0 16-1.500 27-1.500S50 22 59 22c-7 9-16 15-27 15S12 31 5 22Z"/>
+    </symbol>
+  </svg>
+
+  <header class="top wrap">
+    <a class="mark" href="./">
+      <svg aria-hidden="true"><use href="#i-heart"/></svg>
+      <span data-i18n="brand">指尖情书</span>
+    </a>
+    <button class="lang" id="lang-toggle" type="button" data-i18n="switchTo" data-i18n-aria-label="switchLabel" aria-label="Switch to English">EN</button>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1>
+          <span class="name-zh" lang="zh">指尖情书</span>
+          <span class="name-en" lang="en">Pinch Letter</span>
+        </h1>
+        <p class="pitch" data-i18n="pitch">打开摄像头，伸出双手。拇指轻点一根手指，指尖上的那个词就被念出来。</p>
+        <div class="actions">
+          <a class="btn primary" href="app/" data-i18n="tryIt">打开摄像头试试</a>
+          <a class="btn ghost" href="#write" data-i18n="writeOne">写一封寄给 TA</a>
+        </div>
+        <p class="note" data-i18n="heroNote">画面不上传 · 不用注册 · 开源免费</p>
+      </div>
+
+      <figure class="preview">
+        <svg class="deco d1" aria-hidden="true"><use href="#i-heart"/></svg>
+        <svg class="deco d2" aria-hidden="true"><use href="#i-flower"/></svg>
+        <svg class="deco d3" aria-hidden="true"><use href="#i-kiss"/></svg>
+        <div class="screen">
+          <iframe src="app/?demo&amp;embed" title="演示" data-i18n-title="demoTitle" loading="lazy"></iframe>
+        </div>
+        <figcaption data-i18n="demoCaption">演示画面，用的是合成的手，不会打开摄像头</figcaption>
+      </figure>
+    </section>
+
+    <section class="how wrap" aria-labelledby="how-title">
+      <h2 id="how-title" data-i18n="howTitle">怎么玩</h2>
+      <ol class="steps">
+        <li>
+          <h3 data-i18n="step1Title">伸出双手</h3>
+          <p data-i18n="step1Text">打开摄像头，把两只手放进画面。指尖上会浮起一个个词。</p>
+        </li>
+        <li>
+          <h3 data-i18n="step2Title">捏一下手指</h3>
+          <p data-i18n="step2Text">拇指点哪根手指，就念出哪个词，还会冒爱心、开花、印上唇印。</p>
+        </li>
+        <li>
+          <h3 data-i18n="step3Title">寄给 TA</h3>
+          <p data-i18n="step3Text">发一个链接。TA 一根手指一根手指地拆开你的话，再回你一封。</p>
+        </li>
+      </ol>
+      <ul class="extras">
+        <li data-i18n="extraHeart">双手比心有彩蛋</li>
+        <li data-i18n="extraFilters">腮红 · 爱心眼镜 · 花环</li>
+        <li data-i18n="extraWords">每根手指的词都能改</li>
+        <li data-i18n="extraRecord">拍照和录制</li>
+        <li data-i18n="extraVoice">系统声音、自己录音，本地运行还能用 AI 声音</li>
+      </ul>
+    </section>
+
+    <section class="write" id="write" aria-labelledby="write-title">
+      <div class="paper">
+        <svg class="stamp" aria-hidden="true"><use href="#i-kiss"/></svg>
+        <h2 id="write-title" data-i18n="writeTitle">写一封信</h2>
+        <p class="sub" data-i18n="writeSub">话藏在指尖上，TA 要自己一点一点拆开。</p>
+        <form id="composer" autocomplete="off">
+          <label>
+            <span data-i18n="toLabel">写给谁</span>
+            <input id="to" type="text" maxlength="24" data-i18n-placeholder="toPlaceholder" placeholder="TA 的名字">
+          </label>
+          <label>
+            <span data-i18n="fromLabel">你是谁</span>
+            <input id="from" type="text" maxlength="24" data-i18n-placeholder="fromPlaceholder" placeholder="你的名字">
+          </label>
+          <label class="full">
+            <span data-i18n="lineLabel">想说的话</span>
+            <select id="preset"></select>
+          </label>
+          <button class="btn primary full" type="submit" data-i18n="generate">生成情书链接</button>
+        </form>
+        <div class="result" id="result" hidden>
+          <div class="copy-row">
+            <input id="link" type="text" readonly data-i18n-aria-label="linkLabel" aria-label="情书链接">
+            <button class="btn small" type="button" data-copy="link" data-i18n="copy">复制</button>
+          </div>
+          <a class="preview-link" id="preview-link" href="app/" target="_blank" rel="noopener" data-i18n="previewLink">预览 TA 会看到的样子</a>
+        </div>
+        <p class="fine" data-i18n="linkNote">信的内容都在链接里（# 后面那段），不会发给服务器。拿到链接的人都能读到。</p>
+        <p class="fine" data-i18n="customNote">想自己写每根手指的词？打开应用，在“词和声音”里改好后寄出。</p>
+      </div>
+    </section>
+
+    <section class="care wrap" aria-label="隐私与摄像头" data-i18n-aria-label="careLabel">
+      <div>
+        <h2 data-i18n="privacyTitle">只在你的设备上</h2>
+        <p data-i18n="privacyText">画面在本机处理，不上传；没有账号，没有追踪。只有当你自己开启 AI 声音时，要念的词才会发给你配置的语音服务。</p>
+      </div>
+      <div>
+        <h2 data-i18n="cameraTitle">摄像头小提示</h2>
+        <ul>
+          <li data-i18n="tipSecure">需要 https 或 localhost</li>
+          <li data-i18n="tipBrowser">用 Safari 或 Chrome 打开，别在微信、抖音里打开</li>
+          <li data-i18n="tipLight">光线亮一点，双手完整入镜</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="deploy wrap" aria-labelledby="deploy-title">
+      <h2 id="deploy-title" data-i18n="deployTitle">开源，让你的 agent 帮你部署</h2>
+      <p class="sub" data-i18n="deploySub">把这句话发给你的编程助手：</p>
+      <div class="code">
+        <pre id="prompt" data-i18n="prompt">帮我部署 https://github.com/baily-zhang/pinch-letter ，按仓库里的 AGENTS.md 做，部署后把 HTTPS 链接给我</pre>
+        <button class="btn small" type="button" data-copy="prompt" data-i18n="copy">复制</button>
+      </div>
+      <p class="sub" data-i18n="localSub">或者下载代码后在本地运行：</p>
+      <div class="code">
+        <pre id="command">npm start</pre>
+        <button class="btn small" type="button" data-copy="command" data-i18n="copy">复制</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>MIT License</span>
+    <a href="https://github.com/baily-zhang/pinch-letter" rel="noopener">GitHub</a>
+  </footer>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

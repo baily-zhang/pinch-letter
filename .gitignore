@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.cert/
+.DS_Store
+node_modules/
+.test-media/
+.claude/
+test-media/
