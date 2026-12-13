@@ -61,6 +61,8 @@ npm start                 # 应用里按 E，声音选 “AI 声音”
 
 国际站账号另外设置 `DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com`。默认模型 `qwen-audio-3.1-tts-flash`，默认音色 `longanhuan_v3.1`。
 
+千问这条链路是按官方文档写的，**还没有用真实的 API Key 测过**。如果默认地址报错，把 `DASHSCOPE_BASE_URL` 换成百炼控制台给出的业务空间专属域名（形如 `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com`）。
+
 **克隆自己的声音**：录一段 10–20 秒、只有一个人清楚说话的音频（WAV 16-bit / MP3 / M4A，最长 60 秒，不超过 10 MB，采样率至少 16 kHz），然后：
 
 ```bash

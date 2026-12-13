@@ -61,6 +61,8 @@ npm start                 # in the app press E and choose "AI voice"
 
 International accounts also set `DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com`. The default model is `qwen-audio-3.1-tts-flash` and the default voice `longanhuan_v3.1`.
 
+The Qwen path follows the official docs but **has not been tested with a real API key**. If the default host fails, set `DASHSCOPE_BASE_URL` to the workspace domain shown in your console (like `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com`).
+
 **Clone your own voice**: record 10–20 seconds of one person speaking clearly (WAV 16-bit / MP3 / M4A, 60 s at most, no more than 10 MB, at least 16 kHz), then:
 
 ```bash
