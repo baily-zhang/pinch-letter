@@ -16,7 +16,7 @@ const TIP = [8, 12, 16, 20];
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const mix = (a, b, t) => a + (b - a) * t;
 
-function pose(finger, amount) {
+export function pose(finger, amount) {
   const pts = OPEN.map(([x, y]) => ({ x, y }));
   if (finger < 0 || amount <= 0) return pts;
   const tip = TIP[finger];

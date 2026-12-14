@@ -8,6 +8,15 @@
 - 一个链接就能把情书寄给 TA，对方一根手指一根手指地拆
 - 纯静态网页：没有后端，不用构建，手势识别（MediaPipe）在浏览器里跑
 
+## 让你的 agent 帮你部署
+
+把这句话发给 Claude Code、Codex 之类的编程助手：
+
+```text
+帮我部署 https://github.com/baily-zhang/pinch-letter
+按仓库里的 AGENTS.md 做，部署后把 HTTPS 链接给我
+```
+
 ## 试一下
 
 需要 Node 20.12 以上，不用装任何依赖：
@@ -27,6 +36,8 @@ npm start          # http://localhost:5173
 ## 手势和按键
 
 拇指是“笔”，去点同一只手的食指、中指、无名指、小指，两只手一共八个词。按顺序把整句说完，会出现完整的句子和全部特效。双手食指尖相碰、拇指尖相碰（食指在上）比一个心，有彩蛋。捏不准时，直接点指尖上的词也行。
+
+另外两个彩蛋：双手一高一低来回颠（“6 7”，认出后指尖的词收起，哪只手抬到顶就响一声“huss”；想换声音就放 `assets/sounds/huss-left.wav` 和 `huss-right.wav`）；用手机把默认黄色的 🦶 放大到铺满屏幕给摄像头看（只认这一个 emoji，另一台设备要用同一套 emoji 字体才认得准，例如都是苹果）。两个都还没在真实摄像头上调过，在网址后加 `?debug` 可以看识别读数。脚丫的声音可以换：把你有权使用的短音频放到 `assets/sounds/foot.wav`（这个文件不进 git）；没有时播放合成的吱吱声。
 
 | 按键 | 作用 | 按键 | 作用 |
 |---|---|---|---|
@@ -113,14 +124,6 @@ node scripts/clone-voice.mjs me.wav myvoice --yes-this-is-my-voice
 
 注意：用命令行从本地目录直接上传时，别把 `.env` 传上去（AGENTS.md 里有安全的做法）。
 
-### 让你的 agent 帮你部署
-
-把这句话发给 Claude Code、Codex 之类的编程助手：
-
-```text
-帮我部署 https://github.com/baily-zhang/pinch-letter ，按仓库里的 AGENTS.md 做，部署后把 HTTPS 链接给我
-```
-
 ## 隐私
 
 - 摄像头画面在你的浏览器里处理，本项目不上传画面，也没有统计脚本。
@@ -138,3 +141,5 @@ node scripts/clone-voice.mjs me.wav myvoice --yes-this-is-my-voice
 ## 许可
 
 [MIT](LICENSE)。第三方组件见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+歌曲模式（`app/?songs`）里的歌曲音频（`assets/songs`）和歌词不在 MIT 范围内：作者声明已购买版权，不授权他人复制、分享或部署；fork 后请换成你自己有权使用的内容。

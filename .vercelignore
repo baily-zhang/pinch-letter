@@ -4,3 +4,6 @@
 .test-media
 node_modules
 .DS_Store
+
+# drafts and working files: this computer only, never committed or uploaded
+local/

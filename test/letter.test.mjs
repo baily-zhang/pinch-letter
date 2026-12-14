@@ -128,3 +128,10 @@ describe('sentences', () => {
     for (const text of ['', 'love', 'été', '123', '💖']) assert.ok(!isCJK(text), text);
   });
 });
+
+test('a lone I is spoken as a word, not as a capital letter', async () => {
+  const { speakable } = await import('../assets/js/letter.js');
+  assert.equal(speakable('I'), 'i');
+  assert.equal(speakable('I love you'), 'I love you');
+  assert.equal(speakable('A'), 'A');
+});

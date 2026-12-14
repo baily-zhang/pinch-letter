@@ -104,6 +104,7 @@ export function renderPanel(root, app) {
     onchange: (e) => {
       settings.voiceMode = e.target.value;
       commit();
+      app.warmVoice();
     },
   },
   option('system', t('voiceSystem'), settings.voiceMode),

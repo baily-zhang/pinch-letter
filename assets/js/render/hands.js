@@ -21,7 +21,7 @@ const FONT = 'Poppins, ui-rounded, "PingFang SC", "Microsoft YaHei", system-ui, 
 
 export const palmLength = (p) => Math.hypot(p[9].x - p[0].x, p[9].y - p[0].y);
 
-function silhouette(ctx, points, scale) {
+export function silhouette(ctx, points, scale) {
   const p = points.map((q) => ({ x: q.x * scale, y: q.y * scale }));
   const palm = palmLength(p);
   ctx.beginPath();

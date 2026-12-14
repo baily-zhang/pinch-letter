@@ -12,6 +12,7 @@ const read = (file) => (existsSync(at(file)) ? readFileSync(at(file), 'utf8') : 
 const REQUIRED = [
   'index.html',
   'app/index.html',
+  'apps/index.html',
   'assets/favicon.svg',
   ...['base', 'app', 'landing'].map((n) => `assets/css/${n}.css`),
   ...[

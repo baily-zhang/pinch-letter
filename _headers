@@ -7,3 +7,13 @@
 
 /vendor/mediapipe/wasm/vision_wasm_internal.wasm
   Content-Type: application/wasm
+
+# no-transform stops Cloudflare from injecting its analytics script into the pages.
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/app/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/apps/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

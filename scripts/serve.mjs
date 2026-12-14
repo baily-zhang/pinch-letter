@@ -2,12 +2,13 @@
 // Zero-dependency local server.
 //   node scripts/serve.mjs            http://localhost:5173 (camera works on localhost)
 //   node scripts/serve.mjs --https    https on your LAN, to test on a phone
-// Optional voice server at /api/tts: see .env.example.
-import { execFileSync } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+// Optional voice server at /api/tts: see .env.example. On a Mac, /api/say reads
+// with the system voice and hands back the sound, so recordings can include it.
+import { execFile, execFileSync } from 'node:child_process';
+import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
-import { networkInterfaces } from 'node:os';
+import { networkInterfaces, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,6 +33,7 @@ const TYPES = {
   '.mp4': 'video/mp4',
   '.wasm': 'application/wasm',
   '.woff2': 'font/woff2',
+  '.wav': 'audio/wav',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/plain; charset=utf-8',
 };
@@ -159,6 +161,63 @@ async function tts(req, res) {
   res.end(audio);
 }
 
+// ---- the Mac's own voice --------------------------------------------------
+
+const spoken = new Map();
+
+/** `text` as a WAV file. The text goes in on stdin, never as an argument. */
+function speak(text) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'pl-say-'));
+  const file = path.join(dir, 'say.wav');
+  const voice = /[\u3400-\u9fff]/.test(text) ? ['-v', env.SAY_VOICE || 'Tingting'] : [];
+  return new Promise((resolve, reject) => {
+    const child = execFile('say', [...voice, '-f', '-', '-o', file, '--data-format=LEI16@22050'], { timeout: 15_000 }, (error) => {
+      try {
+        if (error) reject(error);
+        else resolve(readFileSync(file));
+      } catch (readError) {
+        reject(readError);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    });
+    child.stdin.end(text);
+  });
+}
+
+async function say(req, res) {
+  const here = process.platform === 'darwin' && allowed(req);
+  if (req.method === 'GET') return json(res, 200, { available: here });
+  if (!here || req.method !== 'POST' || !req.headers['content-type']?.startsWith('application/json')) {
+    return json(res, 403, { error: 'forbidden' });
+  }
+  let body = '';
+  for await (const chunk of req) {
+    body += chunk;
+    if (body.length > 2000) return json(res, 413, { error: 'too long' });
+  }
+  let text;
+  try {
+    text = String(JSON.parse(body).text ?? '').trim();
+  } catch {
+    return json(res, 400, { error: 'bad json' });
+  }
+  if (!text || text.length > 80) return json(res, 400, { error: 'text must be 1-80 characters' });
+  let audio = spoken.get(text);
+  if (!audio) {
+    try {
+      audio = await speak(text);
+    } catch (error) {
+      console.error('say:', error.message);
+      return json(res, 500, { error: 'say failed' });
+    }
+    spoken.set(text, audio);
+    if (spoken.size > 200) spoken.delete(spoken.keys().next().value);
+  }
+  res.writeHead(200, { 'Content-Type': 'audio/wav', 'Content-Length': audio.length });
+  res.end(audio);
+}
+
 // ---- static files ---------------------------------------------------------
 
 function handle(req, res) {
@@ -169,6 +228,7 @@ function handle(req, res) {
     return json(res, 400, { error: 'bad path' });
   }
   if (pathname === '/api/tts') return void tts(req, res).catch(() => res.destroy());
+  if (pathname === '/api/say') return void say(req, res).catch(() => res.destroy());
 
   // Never serve dotfiles (.env, .git, .cert).
   if (pathname.split(/[\\/]/).some((part) => part.startsWith('.'))) return json(res, 404, {});

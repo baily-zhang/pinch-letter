@@ -49,6 +49,9 @@ const CJK = /[぀-ヿ㐀-鿿가-힯]/;
 
 export const isCJK = (text) => CJK.test(text);
 
+/** A lone "I" is read out as "capital I"; in lower case it sounds right. */
+export const speakable = (text) => (text.trim() === 'I' ? 'i' : text);
+
 // CJK characters and full-width punctuation sit together without a space.
 const WIDE = /[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]/;
 const CLOSING = /^[,.!?;:…~\u3001\u3002\uff01\uff0c\uff1f\uff1a\uff1b\uff5e]/;

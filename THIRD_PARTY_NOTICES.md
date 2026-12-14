@@ -16,3 +16,8 @@ The `NOTICE` file includes the MediaPipe Tasks Privacy Notice: inputs such as vi
 - Files: `vendor/fonts/poppins-latin-{500,600,700}-normal.woff2`
 - Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 - License: SIL Open Font License 1.1. See `vendor/fonts/OFL.txt`.
+
+## Song clips and lyrics
+
+- Files: `assets/songs/*.wav`, and the lyrics in `assets/js/song-lines.js`
+- License: not covered by the MIT license. The author of this project states that they have bought the rights to use them here. That does not give you the right to copy, share or deploy them; if you fork this project, replace them with your own or with material you are licensed to use.

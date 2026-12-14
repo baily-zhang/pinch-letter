@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { createHeartDetector, createPinchDetector, isHeartShape, pinchRatios, pinchScores } from '../assets/js/gestures.js';
+import { createHeartDetector, createPinchDetector, createPinchGuard, isHeartShape, pinchRatios, pinchScores } from '../assets/js/gestures.js';
 
 const TIPS = [8, 12, 16, 20];
 const point = (x, y, z = 0) => ({ x, y, z });
@@ -190,4 +190,142 @@ describe('heart detector', () => {
     assert.equal(detect(true, 4349), false);
     assert.equal(detect(true, 4350), true);
   });
+});
+
+// ---- "6 7" seesaw ---------------------------------------------------------
+
+async function swings(heightsAt, ms = 3000) {
+  const { createSeesawDetector } = await import('../assets/js/gestures.js');
+  const detector = createSeesawDetector();
+  let fired = 0;
+  for (let t = 0; t < ms; t += 33) fired += detector.update(heightsAt(t), t) ? 1 : 0;
+  return fired;
+}
+const wave = (t, amp, hz = 1.6) => amp * Math.sin((2 * Math.PI * hz * t) / 1000);
+
+test('seesaw: opposite hands fire once, even when one sits higher', async () => {
+  assert.equal(await swings((t) => [5 + wave(t, 0.6), 5 - wave(t, 0.6)]), 1);
+  assert.equal(await swings((t) => [3 + wave(t, 0.6), 6 - wave(t, 0.6)]), 1);
+});
+
+test('seesaw: ignores matched, one-handed, tiny, slow and missing movement', async () => {
+  assert.equal(await swings((t) => [5 + wave(t, 0.8), 5 + wave(t, 0.8)]), 0);
+  assert.equal(await swings((t) => [5 + wave(t, 1.4), 5]), 0);
+  assert.equal(await swings((t) => [5 + wave(t, 0.1), 5 - wave(t, 0.1)]), 0);
+  assert.equal(await swings((t) => [5 + wave(t, 0.8, 0.2), 5 - wave(t, 0.8, 0.2)], 8000), 0);
+  assert.equal(await swings(() => null), 0);
+});
+
+test('seesaw: one hand moving does not put pinches on hold', async () => {
+  const { createSeesawDetector } = await import('../assets/js/gestures.js');
+  const detector = createSeesawDetector();
+  let held = 0;
+  for (let t = 0; t < 3000; t += 33) {
+    detector.update([5 + wave(t, 1.4), 5], t);
+    held += detector.counting(t) ? 1 : 0;
+  }
+  assert.equal(held, 0);
+});
+
+// ---- staying quiet --------------------------------------------------------
+
+test('steady gate: a resting hand passes, a hand being lowered does not', async () => {
+  const { createSteadyGate } = await import('../assets/js/gestures.js');
+  const gate = createSteadyGate();
+  const at = (y) => Array.from({ length: 21 }, (_, i) => ({ x: 100, y: i === 9 ? y - 100 : y }));
+  for (let t = 0; t < 500; t += 33) assert.equal(gate.update(at(400 + (t % 66) / 10), t), true);
+  let passed = 0;
+  for (let t = 533; t < 900; t += 33) passed += gate.update(at(400 + (t - 500) * 1.2), t) ? 1 : 0;
+  assert.ok(passed <= 3);
+});
+
+test('steady gate: moving sideways does not swallow a pinch, raising the hand does', async () => {
+  const { createSteadyGate } = await import('../assets/js/gestures.js');
+  const hand = (x, y) => Array.from({ length: 21 }, (_, i) => ({ x, y: i === 9 ? y - 100 : y }));
+  const sideways = createSteadyGate();
+  for (let t = 0; t < 500; t += 33) assert.equal(sideways.update(hand(100 + t * 1.2, 400), t), true);
+  const up = createSteadyGate();
+  let passed = 0;
+  for (let t = 0; t < 500; t += 33) passed += up.update(hand(100, 900 - t * 1.2), t) ? 1 : 0;
+  assert.ok(passed <= 3);
+  const slowly = createSteadyGate();
+  for (let t = 0; t < 500; t += 33) assert.equal(slowly.update(hand(100, 900 - t * 0.1), t), true);
+});
+
+test('fingertips outside the picture do not count', async () => {
+  const { tipsInFrame } = await import('../assets/js/gestures.js');
+  const points = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 }));
+  assert.equal(tipsInFrame(points), true);
+  points[8] = { x: 0.5, y: 1.02 };
+  assert.equal(tipsInFrame(points), false);
+});
+
+test('seesaw: keeping on swinging makes one sound, a new round makes another', async () => {
+  const swinging = (t) => [5 + wave(t, 0.6), 5 - wave(t, 0.6)];
+  assert.equal(await swings(swinging, 10000), 1);
+  assert.equal(await swings((t) => (t > 4000 && t < 6000 ? [5, 5] : swinging(t)), 9000), 2);
+});
+
+test('a hand sitting on the emoji is recognised as part of the picture', async () => {
+  const { mostlyInside } = await import('../assets/js/sticker.js');
+  const box = { left: 0.4, right: 0.6, top: 0.2, bottom: 0.8 };
+  const at = (x) => Array.from({ length: 21 }, () => ({ x, y: 0.5 }));
+  assert.equal(mostlyInside(at(0.5), box), true);
+  assert.equal(mostlyInside(at(0.9), box), false);
+});
+
+test('seesaw: after it is recognised, each palm gives a beat at the top, in turn', async () => {
+  const { createSeesawDetector } = await import('../assets/js/gestures.js');
+  const detector = createSeesawDetector();
+  const beats = [];
+  for (let t = 0; t < 6000; t += 33) {
+    // Seesaw for three seconds, then lower both hands together.
+    const low = t < 3000 ? 0 : (t - 3000) / 250;
+    const swing = t < 3000 ? wave(t, 0.7) : 0;
+    detector.update([5 + swing + low, 5 - swing + low], t);
+    if (detector.beat !== null) beats.push([t, detector.beat]);
+  }
+  assert.ok(beats.length >= 4, `beats: ${beats.length}`);
+  beats.forEach(([, side], i) => i && assert.notEqual(side, beats[i - 1][1]));
+  assert.ok(beats.at(-1)[0] < 3400, 'silent while the hands come down');
+});
+
+test('a heart still forming already counts for hiding the words', () => {
+  const nearly = heartHands({ indexGap: 0.9, thumbGap: 0.9 });
+  assert.equal(isHeartShape(...nearly), false);
+  assert.equal(isHeartShape(...nearly, { gap: 1.2, lift: 0.2 }), true);
+  assert.equal(isHeartShape(...heartHands({ indexGap: 3, thumbGap: 3 }), { gap: 1.2, lift: 0.2 }), false);
+});
+
+test('emoji yellow: an overexposed screen still counts, skin does not', async () => {
+  const { isEmojiYellow } = await import('../assets/js/sticker.js');
+  assert.equal(isEmojiYellow(255, 200, 60), true);
+  // Washed out by the camera: paler, and green can pass red.
+  assert.equal(isEmojiYellow(255, 255, 90), false);
+  assert.equal(isEmojiYellow(255, 255, 90, true), true);
+  assert.equal(isEmojiYellow(245, 255, 140, true), true);
+  assert.equal(isEmojiYellow(224, 172, 140), false);
+  assert.equal(isEmojiYellow(240, 190, 150, true), false);
+});
+
+test('the share of a hand that sits on emoji yellow', async () => {
+  const { yellowShare } = await import('../assets/js/sticker.js');
+  // Two pixels: yellow on the left, skin on the right.
+  const image = { width: 2, height: 1, data: [255, 200, 60, 255, 224, 172, 140, 255] };
+  const at = (x, n) => Array.from({ length: n }, () => ({ x, y: 0 }));
+  assert.equal(yellowShare([...at(0, 1), ...at(0.6, 3)], image), 0.25);
+});
+
+test('pinch guard: not from a hand that just appeared, nor from a closed one', () => {
+  const guard = createPinchGuard();
+  guard.see(0);
+  assert.equal(guard.refuses(pinch(1), 1, 100), 'new');
+  guard.see(400);
+  assert.equal(guard.refuses(pinch(1), 1, 400), '');
+  const fist = pinch(1);
+  for (const tip of [8, 16, 20]) fist[tip] = fist[4];
+  assert.equal(guard.refuses(fist, 1, 400), 'closed');
+  guard.reset();
+  guard.see(500);
+  assert.equal(guard.refuses(pinch(1), 1, 600), 'new');
 });

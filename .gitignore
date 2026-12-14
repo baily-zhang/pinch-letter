@@ -7,3 +7,8 @@ node_modules/
 .test-media/
 .claude/
 test-media/
+# third-party sounds for the easter eggs
+assets/sounds/
+
+# drafts and working files: this computer only, never committed or uploaded
+local/

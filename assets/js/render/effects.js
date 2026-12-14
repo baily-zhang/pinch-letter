@@ -104,6 +104,72 @@ export function createEffects() {
   let flowers = null;
   let pops = [];
   let banner = null;
+  let duoAt = null;
+  let duoUntil = 0;
+  let duoBeats = [0, 0]; // when each digit last jumped
+  let stickers = [];
+
+  /** A big 6 and 7 riding on the two palms. */
+  function drawSixSeven(ctx, now, duo, W, H, unit) {
+    if (duoAt === null) return;
+    const age = now - duoAt;
+    if (now > duoUntil) {
+      duoAt = null;
+      return;
+    }
+    ['6', '7'].forEach((digit, i) => {
+      const at = duo?.[i] ?? { x: W * (i ? 0.7 : 0.3), y: H * 0.5 };
+      const jump = 1 - clamp01((now - duoBeats[i]) / 260); // 1 on the beat
+      const pop = easeOut(clamp01(age / 220)) * (1 + 0.45 * jump);
+      ctx.save();
+      ctx.globalAlpha = clamp01((duoUntil - now) / 300);
+      ctx.translate(at.x, at.y - (70 + 40 * jump) * unit);
+      ctx.rotate((i ? 1 : -1) * 0.22 * jump);
+      ctx.font = `700 ${150 * unit * pop}px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 12 * unit;
+      ctx.strokeStyle = '#fff';
+      ctx.strokeText(digit, 0, 0);
+      ctx.fillStyle = i ? '#f37fb8' : '#6cc6f5';
+      ctx.fillText(digit, 0, 0);
+      ctx.restore();
+    });
+  }
+
+  function drawStickers(ctx, now, H, unit) {
+    stickers = stickers.filter((s) => now - s.born < 2400);
+    for (const s of stickers) {
+      const t = (now - s.born) / 1000;
+      if (t < 0) continue;
+      ctx.save();
+      ctx.globalAlpha = clamp01((2.4 - t) / 0.5);
+      // Thrown up from below, then falls back under gravity.
+      ctx.translate(s.x + s.vx * t, H + s.size + s.vy * t + H * 0.55 * t * t);
+      ctx.rotate(s.spin * t);
+      ctx.font = `${s.size}px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#000';
+      ctx.fillText(s.emoji, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function throwStickers(emoji, now, W, H, unit) {
+    for (let i = 0; i < 16; i++) {
+      stickers.push({
+        emoji,
+        born: now + Math.random() * 300,
+        x: W * (0.1 + Math.random() * 0.8),
+        vx: (Math.random() - 0.5) * W * 0.25,
+        vy: -H * (0.95 + Math.random() * 0.45),
+        spin: (Math.random() - 0.5) * 7,
+        size: (46 + Math.random() * 56) * unit,
+      });
+    }
+  }
 
   function drawKiss(ctx, now, face, W, H) {
     if (kissAt === null) return;
@@ -280,20 +346,30 @@ export function createEffects() {
     flowers: growFlowers,
     pop: (pop) => pops.push(pop),
     banner: (data) => (banner = data),
+    sixSeven(now, until) {
+      duoAt ??= now;
+      duoUntil = until;
+    },
+    beat: (index, now) => (duoBeats[index] = now),
+    stickers: throwStickers,
     clear() {
       kissAt = null;
       hearts = [];
       flowers = null;
       pops = [];
       banner = null;
+      duoAt = null;
+      stickers = [];
     },
-    draw(ctx, { now, face, unit }) {
+    draw(ctx, { now, face, unit, duo }) {
       const { width: W, height: H } = ctx.canvas;
       drawKiss(ctx, now, face, W, H);
       drawFlowers(ctx, now, H, unit);
       drawHearts(ctx, now, unit);
       drawPops(ctx, now, unit);
       drawBanner(ctx, now, W, H, unit);
+      drawSixSeven(ctx, now, duo, W, H, unit);
+      drawStickers(ctx, now, H, unit);
     },
   };
 }

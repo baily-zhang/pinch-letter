@@ -8,6 +8,15 @@ Turn on your camera, tap a finger with your thumb, and the word on that fingerti
 - Send the letter as a single link; the recipient reveals it finger by finger
 - A static web app: no backend, no build step, hand tracking (MediaPipe) runs in the browser
 
+## Deploy with your agent
+
+Send this to a coding agent such as Claude Code or Codex:
+
+```text
+Deploy https://github.com/baily-zhang/pinch-letter for me.
+Follow the AGENTS.md in the repo, then give me the HTTPS link.
+```
+
 ## Try it
 
 Needs Node 20.12 or newer and no dependencies:
@@ -27,6 +36,8 @@ The first camera start loads about 23 MB of model and WASM.
 ## Gestures and keys
 
 Your thumb is the "pen": tap the index, middle, ring or pinky finger of the same hand, eight words across both hands. Say the whole line in order to get the full sentence and every effect. Touch both index tips and both thumb tips (index on top) to make a heart. If a pinch will not register, clicking the word on the fingertip works too.
+
+Two more easter eggs: seesaw both hands, one up while the other goes down ("6 7": the finger words step aside and each hand says "huss" as it reaches the top; put your own at `assets/sounds/huss-left.wav` and `huss-right.wav`); or fill a phone screen with the default yellow 🦶 and show it to the camera (only that emoji; it matches best when both devices use the same emoji font, such as Apple's). Neither has been tuned on a real camera yet; add `?debug` to the URL to see the readings. To change the foot sound, put a short clip you have the right to use at `assets/sounds/foot.wav` (ignored by git); without it a synthesised squeak plays.
 
 | Key | Action | Key | Action |
 |---|---|---|---|
@@ -113,14 +124,6 @@ Any static HTTPS host works. There is no build step: publish the repository root
 
 When uploading from a local folder with a command-line tool, do not upload `.env` (AGENTS.md shows a safe way).
 
-### Deploy with your agent
-
-Send this to a coding agent such as Claude Code or Codex:
-
-```text
-Deploy https://github.com/baily-zhang/pinch-letter for me. Follow the AGENTS.md in the repo, then give me the HTTPS link.
-```
-
 ## Privacy
 
 - Camera frames are processed in your browser. This project does not upload them and has no analytics scripts.
@@ -138,3 +141,5 @@ Hand and face tracking by [MediaPipe](https://github.com/google-ai-edge/mediapip
 ## License
 
 [MIT](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The song clips (`assets/songs`) and lyrics used by songs mode (`app/?songs`) are not covered by MIT: the author states they have bought the rights, and no licence to copy, share or deploy them is passed on. In a fork, replace them with material you are allowed to use.

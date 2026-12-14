@@ -4,6 +4,7 @@ Pinch Letter is a static web app: plain HTML, CSS and ES modules, no framework, 
 
 ```
 index.html, app/index.html   pages
+apps/index.html              "our apps" page (the list is in assets/js/apps.js; forks can delete it)
 assets/js/                   app code (config.js holds the settings; letter.js and gestures.js are pure and tested)
 vendor/                      MediaPipe runtime and models, fonts (served as they are)
 scripts/serve.mjs            local server and optional voice proxy
@@ -67,7 +68,7 @@ Deploying from Git is safest, because `.env` is not in the repository. Command-l
 
 ```bash
 SITE="$(mktemp -d)"
-rsync -a --exclude='.*' --exclude=node_modules ./ "$SITE"/
+rsync -a --exclude='.*' --exclude=node_modules --exclude=local ./ "$SITE"/
 ```
 
 ### Vercel
@@ -111,7 +112,7 @@ GitHub Pages cannot set custom headers; the app works without them.
 
 ### Any static host or nginx
 
-Copy the files to the web root (`rsync -a --exclude='.*' --exclude=node_modules ./ user@host:/var/www/pinch-letter/`) and serve them over HTTPS. `.mjs` must be served as JavaScript and `.wasm` as `application/wasm`; older nginx `mime.types` files lack `.mjs`.
+Copy the files to the web root (`rsync -a --exclude='.*' --exclude=node_modules --exclude=local ./ user@host:/var/www/pinch-letter/`) and serve them over HTTPS. `.mjs` must be served as JavaScript and `.wasm` as `application/wasm`; older nginx `mime.types` files lack `.mjs`.
 
 ```nginx
 server {
